@@ -309,3 +309,16 @@ a { color: inherit; }
   .contact-form { padding: 20px; }
   .reach { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ── recruiter feedback fixes ── */
+.wa-fab { opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .25s, transform .25s; }
+.wa-fab.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.wa-fab.is-shown:hover { transform: scale(1.08); }
+@media (max-width: 560px) { .hero-actions { padding-bottom: 8px; } }
+.tl-points { margin: 10px 0 0; padding-inline-start: 18px; display: grid; gap: 6px; color: #C4D4CA; line-height: 1.6; }
+.tl .tl-points li { display: list-item; grid-template-columns: none; gap: 0; margin: 0; padding: 0; font-size: 14.5px; }
+.tl-points li::marker { color: var(--mint); }
+.ps-pr { margin: 0 0 18px; display: grid; gap: 8px; }
+.ps-pr div { display: flex; gap: 10px; align-items: baseline; }
+.ps-pr dt { flex: none; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mint); padding: 5px 8px; border: 1px solid rgba(196,181,253,.35); border-radius: 6px; }
+.ps-pr dd { margin: 0; color: #DCE7E0; line-height: 1.5; }
