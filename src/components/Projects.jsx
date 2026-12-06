@@ -40,7 +40,6 @@ export default function Projects({ projects }) {
   const go = (k) => setI(((k % n) + n) % n)
   const drag = useRef(null)
   const p = projects[i]
-  const href = p.live_url || p.repo_url
   const others = n > 1 ? Array.from({ length: Math.min(3, n - 1) }, (_, k) => (i + k + 1) % n) : []
 
   useEffect(() => {
@@ -79,10 +78,17 @@ export default function Projects({ projects }) {
             {(p.role || p.year) && <p className="ps-kind">{[p.role, p.year].filter(Boolean).join(' · ')}</p>}
             <h3 className="ps-title">{p.title}</h3>
             {p.summary && <p className="ps-sum">{p.summary}</p>}
+            {(p.problem || p.result) && (
+              <dl className="ps-pr">
+                {p.problem && <div><dt>Problem</dt><dd>{p.problem}</dd></div>}
+                {p.result && <div><dt>Result</dt><dd>{p.result}</dd></div>}
+              </dl>
+            )}
             {p.tech?.length > 0 && <ul className="ps-tech">{p.tech.slice(0, 4).map((t) => <li key={t}>{t}</li>)}</ul>}
             <div className="ps-actions">
               <button type="button" className="ps-btn ps-btn-main" onClick={() => setDetails(p)}>View Details</button>
-              {href && <a className="ps-btn ps-btn-ghost" href={href} target="_blank" rel="noreferrer">View Project</a>}
+              {p.live_url && <a className="ps-btn ps-btn-ghost" href={p.live_url} target="_blank" rel="noreferrer">Live Demo ↗</a>}
+              {p.repo_url && <a className="ps-btn ps-btn-ghost" href={p.repo_url} target="_blank" rel="noreferrer">GitHub ↗</a>}
             </div>
           </div>
 
@@ -130,10 +136,17 @@ export default function Projects({ projects }) {
               {(details.role || details.year) && <p className="ps-kind">{[details.role, details.year].filter(Boolean).join(' · ')}</p>}
               <h3>{details.title}</h3>
               {(details.description || details.summary) && <p className="pd-desc">{details.description || details.summary}</p>}
+              {(details.problem || details.result) && (
+              <dl className="ps-pr pd-pr">
+                {details.problem && <div><dt>Problem</dt><dd>{details.problem}</dd></div>}
+                {details.result && <div><dt>Result</dt><dd>{details.result}</dd></div>}
+              </dl>
+            )}
+
               {details.tech?.length > 0 && <ul className="ps-tech">{details.tech.map((t) => <li key={t}>{t}</li>)}</ul>}
               <div className="ps-actions">
-                {details.live_url && <a className="ps-btn ps-btn-main" href={details.live_url} target="_blank" rel="noreferrer">View Project</a>}
-                {details.repo_url && <a className="ps-btn ps-btn-ghost" href={details.repo_url} target="_blank" rel="noreferrer">View Code</a>}
+                {details.live_url && <a className="ps-btn ps-btn-main" href={details.live_url} target="_blank" rel="noreferrer">Live Demo ↗</a>}
+                {details.repo_url && <a className="ps-btn ps-btn-ghost" href={details.repo_url} target="_blank" rel="noreferrer">GitHub ↗</a>}
               </div>
             </div>
             <button type="button" className="pd-x" aria-label="Close" onClick={() => setDetails(null)} autoFocus>×</button>

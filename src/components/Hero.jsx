@@ -16,7 +16,7 @@ function useTyped(text) {
 
 export function Stats({ profile, projectsCount, boxed = false }) {
   const items = [
-    [profile.stat_projects ?? projectsCount, 'Projects', '+'],
+    [projectsCount, projectsCount === 1 ? 'Project' : 'Projects', ''],
     profile.stat_years != null && [profile.stat_years, 'Years Exp', '+'],
     profile.stat_extra_value && [profile.stat_extra_value, profile.stat_extra_label || '', ''],
   ].filter(Boolean)
@@ -24,7 +24,7 @@ export function Stats({ profile, projectsCount, boxed = false }) {
     <ul className={boxed ? 'stat-boxes' : 'stats'}>
       {items.map(([v, label, suf]) => (
         <li key={label}>
-          <b>{v}{typeof v === 'number' && <sup>{suf}</sup>}</b>
+          <b>{v}{typeof v === 'number' && suf && <sup>{suf}</sup>}</b>
           <span>{label}</span>
         </li>
       ))}
