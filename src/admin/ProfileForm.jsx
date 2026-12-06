@@ -12,7 +12,7 @@ const FIELDS = [
   { key: 'about_photo_url', label: 'About photo (optional — uses the header photo if empty)', type: 'image', folder: 'profile' },
   { key: 'about_title', label: 'About — opening sentence', type: 'textarea' },
   { key: 'about_text', label: 'About — paragraphs (leave an empty line between paragraphs)', type: 'textarea' },
-  { key: 'stat_projects', label: 'Number of projects (empty = count from Projects)', type: 'number' },
+  
   { key: 'stat_years', label: 'Years of experience', type: 'number' },
   { key: 'stat_extra_value', label: 'Extra number (e.g. 100%)', type: 'text' },
   { key: 'stat_extra_label', label: 'Extra number label (e.g. Dedication)', type: 'text' },

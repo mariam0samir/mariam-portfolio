@@ -1,3 +1,4 @@
+import { monthLabel } from '../components/Experience'
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import ProfileForm from './ProfileForm'
@@ -7,6 +8,8 @@ import Messages from './Messages'
 const PROJECT_FIELDS = [
   { key: 'title', label: 'Project name', type: 'text', required: true },
   { key: 'summary', label: 'One-line summary', type: 'text' },
+  { key: 'problem', label: 'The problem (one line)', type: 'text' },
+  { key: 'result', label: 'The result (one line — numbers if you have them)', type: 'text' },
   { key: 'description', label: 'Description', type: 'textarea' },
   { key: 'image_url', label: 'Screenshot (optional — taken automatically from the Live link or GitHub repo if empty)', type: 'image', folder: 'projects' },
   { key: 'tech', label: 'Technologies (comma separated)', type: 'tags' },
@@ -27,9 +30,9 @@ const EXP_FIELDS = [
   { key: 'role', label: 'Job title', type: 'text', required: true },
   { key: 'company', label: 'Company', type: 'text', required: true },
   { key: 'location', label: 'Location', type: 'text' },
-  { key: 'start_label', label: 'Started (e.g. Jan 2025)', type: 'text' },
-  { key: 'end_label', label: 'Ended (leave empty if current)', type: 'text' },
-  { key: 'description', label: 'What you did', type: 'textarea' },
+  { key: 'start_label', label: 'Started — month and year (e.g. Jan 2025)', type: 'text' },
+  { key: 'end_label', label: 'Ended — month and year (leave empty if current)', type: 'text' },
+  { key: 'description', label: 'What you did — 2–3 points, one per line (start with a verb + result, e.g. Built … that cut … by 40%)', type: 'textarea' },
   { key: 'active', label: 'Visible on the site', type: 'check', default: true },
 ]
 
@@ -71,7 +74,7 @@ export default function Dashboard({ email }) {
       <main className="ad-main">
         {tab === 'projects' && <Manager key="p" table="projects" title="Projects" itemLabel="project" fields={PROJECT_FIELDS} primary="title" secondary={(r) => [r.featured && 'Main project', r.year, (r.tech || []).slice(0, 3).join(', ')].filter(Boolean).join(' · ')} thumb="image_url" />}
         {tab === 'skills' && <Manager key="s" table="skills" title="Skills" itemLabel="skill" fields={SKILL_FIELDS} primary="name" secondary={(r) => [r.category, r.level != null && `${r.level}%`].filter(Boolean).join(' · ')} groupBy="category" />}
-        {tab === 'experience' && <Manager key="e" table="experience" title="Experience" itemLabel="role" fields={EXP_FIELDS} primary="role" secondary={(r) => [r.company, [r.start_label, r.end_label || 'Present'].filter(Boolean).join(' — ')].filter(Boolean).join(' · ')} />}
+        {tab === 'experience' && <Manager key="e" table="experience" title="Experience" itemLabel="role" fields={EXP_FIELDS} primary="role" secondary={(r) => [r.company, [monthLabel(r.start_label), monthLabel(r.end_label) || 'Present'].filter(Boolean).join(' — ')].filter(Boolean).join(' · ')} />}
         {tab === 'education' && <Manager key="ed" table="education" title="Education" itemLabel="entry" fields={EDU_FIELDS} primary="title" secondary={(r) => [r.institution, r.subtitle].filter(Boolean).join(' · ')} />}
         {tab === 'profile' && <ProfileForm />}
         {tab === 'messages' && <Messages />}
